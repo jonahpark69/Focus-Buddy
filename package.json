@@ -1,0 +1,19 @@
+{
+  "name": "focus-buddy",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "sass:watch": "sass --watch app/styles/main.scss:app/styles/main.css",
+    "electron:dev": "electron .",
+    "dev": "concurrently -k \"npm run sass:watch\" \"npm run electron:dev\"",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "electron": "^32.0.0",
+    "sass": "^1.77.0"
+  }
+}
+
+

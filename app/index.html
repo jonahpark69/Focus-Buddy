@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Buddy</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body class="pixel-app">
+    <img class="app-bg" src="./assets/img/background.png" alt="" aria-hidden="true" />
+    <div class="stage">
+      <div class="window">
+        <header class="window__topbar">
+          <div class="traffic">
+            <span class="traffic__dot traffic__dot--red"></span>
+            <span class="traffic__dot traffic__dot--yellow"></span>
+            <span class="traffic__dot traffic__dot--green"></span>
+          </div>
+
+          <div class="window__title">Focus Buddy</div>
+
+          <div class="window__meta">
+            <span class="pill">STREAK: <b>3</b> days</span>
+            <span class="pill">TODAY: <b>2h 10m</b></span>
+          </div>
+        </header>
+
+        <main class="layout">
+          <!-- LEFT -->
+          <section class="panel panel--focus">
+            <div class="panel__head focus-header">
+              <button class="focus-tab focus-tab--active" id="focusTab" type="button">Focus</button>
+              <button class="focus-tab focus-tab--add" id="addTabBtn" type="button" aria-label="Ajouter">+</button>
+              <div class="focus-timer" id="timer">00:23:45</div>
+            </div>
+
+            <div class="focus-card">
+              <div class="focus-block">
+                <label class="focus-label" for="intention">Intention</label>
+                <div class="focus-input-row">
+                  <span class="focus-input-icon" aria-hidden="true"></span>
+                  <input
+                    id="intention"
+                    class="focus-input"
+                    type="text"
+                    placeholder="Rediger une proposition client"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="focus-block">
+                <div class="focus-label">Checklist</div>
+                <ul class="focus-checklist" id="checklist">
+                  <li class="focus-check focus-check--done">
+                    <span class="focus-check__box" aria-hidden="true"></span>
+                    <span class="focus-check__text">Definir le perimetre du projet</span>
+                  </li>
+                  <li class="focus-check focus-check--done">
+                    <span class="focus-check__box" aria-hidden="true"></span>
+                    <span class="focus-check__text">Lister les livrables clefs</span>
+                  </li>
+                  <li class="focus-check focus-check--done">
+                    <span class="focus-check__box" aria-hidden="true"></span>
+                    <span class="focus-check__text">Rediger le contenu initial</span>
+                  </li>
+                  <li class="focus-check">
+                    <span class="focus-check__box" aria-hidden="true"></span>
+                    <span class="focus-check__text">Relire et ajuster</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="focus-block">
+                <div class="focus-label">Duree</div>
+                <div class="focus-duration" id="durationOptions" role="group" aria-label="Duree">
+                  <button class="focus-duration__btn" type="button" data-min="25">25</button>
+                  <button class="focus-duration__btn" type="button" data-min="50">50</button>
+                  <button class="focus-duration__btn is-active" type="button" data-min="90">90</button>
+                  <button
+                    class="focus-duration__btn"
+                    type="button"
+                    data-min="custom"
+                    aria-controls="customDuration"
+                  >
+                    Autre
+                  </button>
+                  <input
+                    id="customDuration"
+                    class="focus-duration__input"
+                    type="number"
+                    min="1"
+                    max="999"
+                    value="90"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="focus-actions">
+              <button class="focus-action focus-action--start" id="startBtn" type="button">Start</button>
+              <button class="focus-action focus-action--stop" id="stopBtn" type="button">Stop</button>
+            </div>
+          </section>
+
+          <!-- RIGHT -->
+          <section class="panel panel--right">
+            <div class="panel__head">
+              <button class="tab tab--active tab--heart">Aujourd'hui</button>
+              <div class="panel__icons">
+                <span class="icon"></span><span class="icon"></span><span class="icon"></span>
+              </div>
+            </div>
+
+            <div class="card card--soft">
+              <div class="task task--active" id="currentTask">
+                <span class="box" aria-hidden="true"></span>
+                <div class="task__body">
+                  <div class="task__title" id="currentTaskTitle">Aucune intention</div>
+                  <div class="badge" id="currentTaskStatus">En attente</div>
+                </div>
+                <span class="pen" aria-hidden="true"></span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="section-title">AUTRES</div>
+              <div class="task task--composer">
+                <input
+                  id="addTaskInput"
+                  class="input"
+                  placeholder="Ajouter une tache..."
+                  autocomplete="off"
+                />
+                <button class="chip chip--indigo" id="addTaskBtn" type="button">Ajouter</button>
+              </div>
+              <div id="todayList"></div>
+
+              <div class="divider"></div>
+
+              <div class="section-title">BACKLOG</div>
+              <div id="backlogList"></div>
+            </div>
+
+            <button class="stats" id="statsBtn" type="button">STATS</button>
+          </section>
+        </main>
+      </div>
+
+      <div class="mascot" aria-hidden="true"></div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
