@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "concurrently": "^9.0.0",
-    "electron": "^32.0.0",
+    "electron": "^35.7.5",
     "sass": "^1.77.0"
   }
 }
